@@ -9,6 +9,28 @@ const app = new App({
 });
 
 (async () => {
+  app.event("member_joined_channel", async ({ event, say }) => {
+    if (event.channel === process.env.CHANNEL_ID) {
+      await say(`Welcome <@${event.user}> to my channel! 🎉`);
+    }
+  });
+
+  app.command("/tableflip", async ({ ack, respond }) => {
+   await ack();
+    await respond({
+     response_type: "in_channel",
+      text: "(╯°□°)╯︵ ┻━┻",
+   });
+  });
+
+  app.command("/unflip", async ({ ack, respond }) => {
+   await ack();
+    await respond({
+     response_type: "in_channel",
+      text: "┬─┬ノ( º _ ºノ)",
+   });
+  });
+
   await app.start(process.env.PORT || 3000);
 
   app.logger.info("Your Slack bot is running!");
